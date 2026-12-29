@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "Embarca - Reserva de quadra",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "data",
+      "value": ""
+    },
+    {
+      "key": "quadraId",
+      "value": "1"
+    },
+    {
+      "key": "inicio",
+      "value": "10:00"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "senha",
+      "value": "RlukQODxqXWr"
+    },
+    {
+      "key": "usuarioId",
+      "value": "1"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const d = new Date();",
+          "d.setDate(d.getDate() + 1);",
+          "const p = n => String(n).padStart(2, '0');",
+          "pm.collectionVariables.set('data', `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"demo\",\n  \"senha\": \"{{senha}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('usuarioId', pm.response.json().usuario_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Listar quadras",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/quadras"
+      }
+    },
+    {
+      "name": "3. Horários do dia",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/horarios?data={{data}}&quadra_id={{quadraId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const livre = pm.response.json().quadras?.[0]?.horarios.find(h => h.situacao === 'livre');",
+              "if (livre) pm.collectionVariables.set('inicio', livre.inicio);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Criar reserva",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/reservas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quadra_id\": {{quadraId}},\n  \"data\": \"{{data}}\",\n  \"inicio\": \"{{inicio}}\",\n  \"usuario_id\": {{usuarioId}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Consultar reserva",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reservas/{{token}}"
+      }
+    }
+  ]
+}

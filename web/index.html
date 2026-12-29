@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva de Quadras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <h1>Reserva de Quadras</h1>
+          <p class="subtitle">Escolha uma quadra, selecione a data no calendário e reserve um horário disponível.</p>
+        </div>
+        <nav id="usuario-barra" class="usuario-barra" aria-label="Menu do usuário" hidden>
+          <span class="usuario-pill">
+            Logado como <strong id="usuario-barra-nome"></strong>
+          </span>
+          <button
+            type="button"
+            id="btn-minhas-reservas"
+            class="btn-menu"
+            aria-haspopup="dialog"
+            aria-controls="modal-reservas"
+            aria-expanded="false"
+          >
+            Minhas reservas
+            <span id="badge-reservas" class="badge-contagem" hidden>0</span>
+          </button>
+          <button type="button" id="btn-sair" class="btn-link">Sair</button>
+        </nav>
+      </div>
+
+      <section class="controles" aria-label="Filtros de busca">
+        <div class="campo-filtro">
+          <label for="filtro-quadra">Quadra</label>
+          <select id="filtro-quadra" name="quadra">
+            <option value="">Todos</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtro-data">Data</label>
+          <input type="date" id="filtro-data" name="data" />
+        </div>
+      </section>
+    </header>
+
+    <div id="avisos" class="avisos" aria-live="polite" aria-atomic="false"></div>
+
+    <main id="conteudo-principal" class="conteudo">
+      <section class="secao-grade" aria-labelledby="titulo-horarios">
+        <div class="secao-cabecalho">
+          <h2 id="titulo-horarios">Horários disponíveis</h2>
+          <span id="data-exibida" class="data-badge"></span>
+        </div>
+
+        <div id="erro-rede" class="banner-erro" role="alert" hidden>
+          <p id="erro-rede-msg">Não foi possível carregar os horários. Verifique sua conexão.</p>
+          <button type="button" id="btn-tentar-novamente" class="btn-secundario">Tentar novamente</button>
+        </div>
+
+        <div id="carregando" class="estado-vazio" hidden>Carregando quadras e horários...</div>
+        <div id="lista-quadras" class="lista-quadras"></div>
+      </section>
+
+      <aside id="coluna-checkout" class="coluna-lateral" hidden>
+        <section id="checkout" class="card checkout" aria-labelledby="titulo-checkout" hidden>
+          <div class="checkout-topo">
+            <h2 id="titulo-checkout">Checkout da reserva</h2>
+            <button type="button" id="btn-fechar-checkout" class="btn-fechar" aria-label="Fechar checkout">×</button>
+          </div>
+
+          <dl class="resumo-reserva">
+            <div class="resumo-linha">
+              <dt>Quadra</dt>
+              <dd id="checkout-quadra"></dd>
+            </div>
+            <div class="resumo-linha">
+              <dt>Data</dt>
+              <dd id="checkout-data"></dd>
+            </div>
+            <div class="resumo-linha">
+              <dt>Horário</dt>
+              <dd id="checkout-horario"></dd>
+            </div>
+            <div class="resumo-linha" id="checkout-usuario-linha" hidden>
+              <dt>Usuário</dt>
+              <dd id="checkout-usuario-nome"></dd>
+            </div>
+          </dl>
+
+          <form id="form-login" class="formulario" novalidate hidden>
+            <p class="form-instrucao">Faça login para concluir a reserva.</p>
+
+            <div class="campo">
+              <label for="input-login">Login</label>
+              <input
+                type="text"
+                id="input-login"
+                name="login"
+                autocomplete="username"
+                required
+                aria-describedby="erro-login"
+              />
+              <span id="erro-login" class="erro-campo" role="alert"></span>
+            </div>
+
+            <div class="campo">
+              <label for="input-senha">Senha</label>
+              <input
+                type="password"
+                id="input-senha"
+                name="senha"
+                autocomplete="current-password"
+                required
+                aria-describedby="erro-senha"
+              />
+              <span id="erro-senha" class="erro-campo" role="alert"></span>
+            </div>
+
+            <p id="erro-form-login" class="erro-formulario" role="alert" hidden></p>
+
+            <button type="submit" id="btn-entrar" class="btn-primario">Entrar</button>
+          </form>
+
+          <form id="form-reserva" class="formulario" novalidate hidden>
+            <p id="erro-form-reserva" class="erro-formulario" role="alert" hidden></p>
+            <button type="submit" id="btn-confirmar-reserva" class="btn-primario" hidden>
+              Confirmar reserva
+            </button>
+          </form>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal-reservas" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="titulo-minhas-reservas" hidden>
+    <div class="modal-dialog card">
+      <div class="checkout-topo">
+        <h2 id="titulo-minhas-reservas">Minhas reservas</h2>
+        <button type="button" id="btn-fechar-reservas" class="btn-fechar" aria-label="Fechar minhas reservas">×</button>
+      </div>
+      <p id="reservas-vazio" class="texto-suave">Você ainda não fez nenhuma reserva nesta sessão.</p>
+      <ul id="lista-reservas" class="lista-reservas"></ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

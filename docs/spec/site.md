@@ -2,6 +2,8 @@
 
 Uma página, `web/index.html`, servida em `http://localhost:5173`, HTML, CSS e JavaScript puro. Responsiva, textos em português.
 
+Status: Realizada
+
 ## Elementos
 
 1. Título.

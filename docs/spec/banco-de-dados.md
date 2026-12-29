@@ -2,6 +2,8 @@
 
 Postgres 13 ou superior. Database `embarca` (testes: `embarca_test`, pois a suíte limpa o banco).
 
+Status: Realizada
+
 ## Relacionamentos
 
 `quadras 1:N reservas N:1 users`

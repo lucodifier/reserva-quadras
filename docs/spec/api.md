@@ -2,6 +2,8 @@
 
 Rails 8 (`--api`), JSON, fuso `America/Sao_Paulo`.
 
+Status: Realizada
+
 ## Variáveis de ambiente
 
 | Variável | Exemplo |
